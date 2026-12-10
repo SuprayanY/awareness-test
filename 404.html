@@ -31,9 +31,9 @@
     <div class="foot">Security Awareness Program · internal training use only</div>
   </div>
   <script>
-    // Optional: record the click. Reads ?uid=... so you can see who clicked.
+    // Optional: record the click. Reads the last path segment (/awareness-test/{name}) so you can see who clicked.
     (function(){
-      var uid = new URLSearchParams(location.search).get('uid') || 'unknown';
+      var uid = location.pathname.split('/').filter(Boolean).pop() || 'unknown';
       try { console.log('sim-click', uid, new Date().toISOString()); } catch(e){}
       // If you add a free counter (e.g. Cloudflare Web Analytics), the pageview + uid shows there.
     })();
