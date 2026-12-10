@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Security Awareness</title>
+  <style>
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f5f7;color:#1f2733;}
+    .wrap{max-width:640px;margin:40px auto;background:#fff;border:1px solid #e3e6ea;border-radius:10px;overflow:hidden;}
+    .top{background:#b42318;color:#fff;padding:22px 28px;font-size:20px;font-weight:bold;}
+    .body{padding:28px;line-height:1.6;}
+    .body h2{margin:0 0 12px;font-size:18px;}
+    .flag{background:#fff6ed;border-left:4px solid #e4761b;padding:12px 16px;margin:10px 0;border-radius:4px;font-size:14px;}
+    .foot{background:#f4f5f7;padding:16px 28px;font-size:12px;color:#6b7280;}
+    code{background:#eef1f4;padding:2px 6px;border-radius:4px;}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">⚠ This was a phishing simulation</div>
+    <div class="body">
+      <h2>You clicked a simulated phishing link.</h2>
+      <p>No harm done — this was a security awareness test. A real attacker could have stolen your password or installed malware. Here is what should have tipped you off:</p>
+      <div class="flag"><strong>Urgency:</strong> "expires in 24 hours" pressures you to act fast without thinking.</div>
+      <div class="flag"><strong>Generic sender:</strong> "IT Service Desk" with no real name or verifiable address.</div>
+      <div class="flag"><strong>Hover the link:</strong> the real destination did not match your company's domain.</div>
+      <div class="flag"><strong>Unexpected action:</strong> you were not expecting a password-expiry email.</div>
+      <h2 style="margin-top:22px;">What to do next time</h2>
+      <p>Do not click. Report it with your "Report Phishing" button, or forward it to your security team. When unsure, open the site yourself from a known bookmark instead of the email link.</p>
+    </div>
+    <div class="foot">Security Awareness Program · internal training use only</div>
+  </div>
+  <script>
+    // Optional: record the click. Reads ?uid=... so you can see who clicked.
+    (function(){
+      var uid = new URLSearchParams(location.search).get('uid') || 'unknown';
+      try { console.log('sim-click', uid, new Date().toISOString()); } catch(e){}
+      // If you add a free counter (e.g. Cloudflare Web Analytics), the pageview + uid shows there.
+    })();
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9e1ff37718474ef399e094d3aa6a49aa"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
